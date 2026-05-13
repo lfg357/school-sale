@@ -20,8 +20,8 @@ async function getItems(categoryId?: string, search?: string) {
 
   if (search) {
     where.OR = [
-      { title: { contains: search, mode: "insensitive" } },
-      { description: { contains: search, mode: "insensitive" } },
+      { title: { contains: search } },
+      { description: { contains: search } },
     ]
   }
 
