@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
     const processedData = {
       title: body.title,
-      description: body.description || "", // 确保不是undefined
+      description: body.description || "",
       price: typeof body.price === "string" ? parseFloat(body.price) : body.price,
       originalPrice: (body.originalPrice != null && body.originalPrice !== "") 
         ? (typeof body.originalPrice === "string" ? parseFloat(body.originalPrice) : body.originalPrice)
@@ -38,6 +38,7 @@ export async function POST(req: Request) {
       categoryId: body.categoryId,
       condition: body.condition,
       images: body.images,
+      campus: body.campus,
     }
 
     console.log("[API/items] 预处理后的数据:", processedData)

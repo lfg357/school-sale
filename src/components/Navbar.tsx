@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState, useCallback } from "react"
+import { useState, useCallback, useEffect } from "react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
 import { useSession, signOut } from "next-auth/react"
 import { Search, Plus, User, Heart, MessageSquare } from "lucide-react"
@@ -15,6 +15,12 @@ export default function Navbar() {
   const searchParams = useSearchParams()
   const { selectedCampus, setSelectedCampus } = useCampus()
   const [searchQuery, setSearchQuery] = useState("")
+
+  const campusFromUrl = searchParams.get("campus") || "all"
+
+  useEffect(() => {
+    setSelectedCampus(campusFromUrl)
+  }, [campusFromUrl, setSelectedCampus])
 
   const handleCampusChange = useCallback((campusId: string) => {
     setSelectedCampus(campusId)
