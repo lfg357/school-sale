@@ -1,8 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useState, useCallback } from "react"
+import { useRouter, useSearchParams, usePathname } from "next/navigation"
 import { useSession, signOut } from "next-auth/react"
 import { Search, Plus, User, Heart, MessageSquare } from "lucide-react"
 import CampusSelector from "./CampusSelector"
@@ -11,13 +11,35 @@ import { useCampus } from "./CampusProvider"
 export default function Navbar() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
   const { selectedCampus, setSelectedCampus } = useCampus()
   const [searchQuery, setSearchQuery] = useState("")
+
+  const handleCampusChange = useCallback((campusId: string) => {
+    setSelectedCampus(campusId)
+
+    const params = new URLSearchParams(searchParams.toString())
+    if (campusId === "all") {
+      params.delete("campus")
+    } else {
+      params.set("campus", campusId)
+    }
+
+    const queryString = params.toString()
+    const newPath = queryString ? `${pathname}?${queryString}` : pathname
+    router.replace(newPath)
+  }, [searchParams, pathname, router, setSelectedCampus])
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
     if (searchQuery.trim()) {
-      router.push(`/items?search=${encodeURIComponent(searchQuery.trim())}`)
+      const params = new URLSearchParams()
+      params.set("search", searchQuery.trim())
+      if (selectedCampus !== "all") {
+        params.set("campus", selectedCampus)
+      }
+      router.push(`/items?${params.toString()}`)
     }
   }
 
@@ -31,7 +53,7 @@ export default function Navbar() {
             </Link>
             <CampusSelector 
               selectedCampus={selectedCampus}
-              onCampusChange={setSelectedCampus}
+              onCampusChange={handleCampusChange}
             />
           </div>
 

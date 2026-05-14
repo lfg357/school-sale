@@ -5,10 +5,10 @@ import Image from "next/image"
 import { MapPin, Clock, Heart } from "lucide-react"
 
 interface PageProps {
-  searchParams: Promise<{ category?: string; search?: string }>
+  searchParams: Promise<{ category?: string; search?: string; campus?: string }>
 }
 
-async function getItems(categoryId?: string, search?: string) {
+async function getItems(categoryId?: string, search?: string, campus?: string) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const where: Record<string, any> = {
     status: "active",
@@ -23,6 +23,10 @@ async function getItems(categoryId?: string, search?: string) {
       { title: { contains: search } },
       { description: { contains: search } },
     ]
+  }
+
+  if (campus && campus !== "all") {
+    where.campus = campus
   }
 
   const items = await prisma.item.findMany({
@@ -68,12 +72,15 @@ export default async function ItemsPage({ searchParams }: PageProps) {
   const params = await searchParams
   const categoryId = params.category
   const search = params.search
-  const items = await getItems(categoryId, search)
+  const campus = params.campus
+  const items = await getItems(categoryId, search, campus)
   const categories = await getCategories()
 
   const currentCategory = categoryId 
     ? categories.find(c => c.id === categoryId)?.name 
     : "全部"
+
+  const campusParam = campus && campus !== "all" ? `&campus=${campus}` : ""
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -98,7 +105,7 @@ export default async function ItemsPage({ searchParams }: PageProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex overflow-x-auto space-x-4 pb-4">
           <Link
-            href="/items"
+            href={`/items${campusParam ? `?campus=${campus}` : ""}`}
             className={`flex-shrink-0 px-6 py-3 rounded-full border transition-colors whitespace-nowrap ${
               !categoryId
                 ? "border-orange-500 bg-orange-500 text-white"
@@ -110,7 +117,7 @@ export default async function ItemsPage({ searchParams }: PageProps) {
           {categories.map((category) => (
             <Link
               key={category.id}
-              href={`/items?category=${category.id}`}
+              href={`/items?category=${category.id}${campusParam}`}
               className={`flex-shrink-0 px-6 py-3 rounded-full border transition-colors whitespace-nowrap ${
                 categoryId === category.id
                   ? "border-orange-500 bg-orange-500 text-white"

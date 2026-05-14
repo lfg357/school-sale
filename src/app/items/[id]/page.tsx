@@ -18,6 +18,7 @@ import {
   Trash2,
   Check
 } from "lucide-react"
+import { getCampusName } from "@/lib/campus"
 
 interface Item {
   id: string
@@ -29,6 +30,7 @@ interface Item {
   condition: string
   status: string
   viewCount: number
+  campus: string | null
   createdAt: string
   user: {
     id: string
@@ -333,6 +335,12 @@ export default function ItemDetailPage({ params }: { params: Promise<{ id: strin
               <span className="px-2 py-1 bg-gray-100 text-gray-600 text-sm rounded">
                 {item.condition}
               </span>
+              {item.campus && (
+                <span className="px-2 py-1 bg-orange-50 text-orange-600 text-sm rounded flex items-center space-x-1">
+                  <MapPin className="w-3 h-3" />
+                  <span>{getCampusName(item.campus)}</span>
+                </span>
+              )}
             </div>
 
             {/* Stats */}

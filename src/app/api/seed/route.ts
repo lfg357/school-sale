@@ -87,6 +87,7 @@ export async function POST() {
             ]),
             categoryId,
             userId,
+            campus: (itemData as { campus?: string }).campus || null,
           },
         });
         createdItems.push(item);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import SessionProvider from "@/components/SessionProvider";
 import Navbar from "@/components/Navbar";
@@ -33,7 +34,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <SessionProvider>
           <CampusProvider>
-            <Navbar />
+            <Suspense fallback={<div className="h-16 bg-white border-b border-gray-200" />}>
+              <Navbar />
+            </Suspense>
             <main className="flex-1">{children}</main>
           </CampusProvider>
         </SessionProvider>

@@ -79,6 +79,7 @@ async function main() {
           ]),
           categoryId,
           userId,
+          campus: (itemData as { campus?: string }).campus || null,
         },
       })
     }

@@ -12,6 +12,7 @@ const createItemSchema = z.object({
   categoryId: z.string().min(1, "请选择分类"),
   condition: z.string().min(1, "请选择新旧程度"),
   images: z.array(z.string()).min(1, "至少上传一张图片").max(9, "最多上传9张图片"),
+  campus: z.string().optional(),
 })
 
 export async function POST(req: Request) {
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
       )
     }
 
-    const { title, description, price, originalPrice, categoryId, condition, images } = result.data
+    const { title, description, price, originalPrice, categoryId, condition, images, campus } = result.data
 
     const item = await prisma.item.create({
       data: {
@@ -65,6 +66,7 @@ export async function POST(req: Request) {
         images: JSON.stringify(images),
         userId: session.user.id,
         status: "active",
+        campus: campus || null,
       },
       include: {
         category: {
@@ -102,6 +104,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url)
     const categoryId = searchParams.get("category")
     const search = searchParams.get("search")
+    const campus = searchParams.get("campus")
     const page = parseInt(searchParams.get("page") || "1")
     const limit = parseInt(searchParams.get("limit") || "20")
 
@@ -119,6 +122,10 @@ export async function GET(req: Request) {
         { title: { contains: search } },
         { description: { contains: search } },
       ]
+    }
+
+    if (campus && campus !== "all") {
+      where.campus = campus
     }
 
     const skip = (page - 1) * limit

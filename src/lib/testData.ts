@@ -13,6 +13,7 @@ const testData = {
       originalPrice: 8999,
       condition: "95新",
       category: "电子产品",
+      campus: "main",
     },
     {
       title: "MacBook Air M2 13寸",
@@ -21,6 +22,7 @@ const testData = {
       originalPrice: 9499,
       condition: "99新",
       category: "电子产品",
+      campus: "east",
     },
     {
       title: "高等数学同济第七版教材",
@@ -29,6 +31,7 @@ const testData = {
       originalPrice: 78,
       condition: "9成新",
       category: "书籍教材",
+      campus: "main",
     },
     {
       title: "宜家书架",
@@ -37,6 +40,7 @@ const testData = {
       originalPrice: 299,
       condition: "9成新",
       category: "生活用品",
+      campus: "west",
     },
     {
       title: "Nike Air Force 1 运动鞋",
@@ -45,6 +49,7 @@ const testData = {
       originalPrice: 799,
       condition: "99新",
       category: "服装鞋帽",
+      campus: "south",
     },
     {
       title: "羽毛球拍套装",
@@ -53,6 +58,7 @@ const testData = {
       originalPrice: 320,
       condition: "9成新",
       category: "运动户外",
+      campus: "north",
     },
     {
       title: "华为MatePad 11",
@@ -61,6 +67,7 @@ const testData = {
       originalPrice: 3499,
       condition: "95新",
       category: "电子产品",
+      campus: "new",
     },
     {
       title: "考研英语真题解析",
@@ -69,6 +76,7 @@ const testData = {
       originalPrice: 68,
       condition: "全新",
       category: "书籍教材",
+      campus: "international",
     },
   ],
 };

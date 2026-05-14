@@ -2,17 +2,7 @@
 
 import { useState } from "react"
 import { MapPin, ChevronDown } from "lucide-react"
-
-const campuses = [
-  { id: "all", name: "全部校区", description: "查看所有校区的商品" },
-  { id: "main", name: "校本部", description: "主校区" },
-  { id: "east", name: "东校区", description: "东校区" },
-  { id: "west", name: "西校区", description: "西校区" },
-  { id: "south", name: "南校区", description: "南校区" },
-  { id: "north", name: "北校区", description: "北校区" },
-  { id: "new", name: "新校区", description: "新校区" },
-  { id: "international", name: "国际校区", description: "国际校区" },
-]
+import { CAMPUSES } from "@/lib/campus"
 
 interface CampusSelectorProps {
   selectedCampus: string
@@ -21,7 +11,7 @@ interface CampusSelectorProps {
 
 export default function CampusSelector({ selectedCampus, onCampusChange }: CampusSelectorProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const currentCampus = campuses.find(c => c.id === selectedCampus) || campuses[0]
+  const currentCampus = CAMPUSES.find(c => c.id === selectedCampus) || CAMPUSES[0]
 
   return (
     <div className="relative">
@@ -41,7 +31,7 @@ export default function CampusSelector({ selectedCampus, onCampusChange }: Campu
             onClick={() => setIsOpen(false)}
           />
           <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-200 z-20 overflow-hidden">
-            {campuses.map((campus) => (
+            {CAMPUSES.map((campus) => (
               <button
                 key={campus.id}
                 onClick={() => {

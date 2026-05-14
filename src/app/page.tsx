@@ -4,11 +4,22 @@ import Link from "next/link"
 import Image from "next/image"
 import { MapPin, Clock, Heart } from "lucide-react"
 
-async function getItems() {
+interface PageProps {
+  searchParams: Promise<{ campus?: string }>
+}
+
+async function getItems(campus?: string) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const where: Record<string, any> = {
+    status: "active",
+  }
+
+  if (campus && campus !== "all") {
+    where.campus = campus
+  }
+
   const items = await prisma.item.findMany({
-    where: {
-      status: "active",
-    },
+    where,
     include: {
       user: {
         select: {
@@ -45,8 +56,9 @@ async function getCategories() {
   return categories
 }
 
-export default async function HomePage() {
-  const items = await getItems()
+export default async function HomePage({ searchParams }: PageProps) {
+  const params = await searchParams
+  const items = await getItems(params.campus)
   const categories = await getCategories()
 
   return (
@@ -79,7 +91,7 @@ export default async function HomePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex overflow-x-auto space-x-4 pb-4">
           <Link
-            href="/items"
+            href={`/items${params.campus && params.campus !== "all" ? `?campus=${params.campus}` : ""}`}
             className="flex-shrink-0 px-6 py-3 bg-white rounded-full border border-gray-200 hover:border-orange-500 hover:text-orange-500 transition-colors whitespace-nowrap"
           >
             全部
@@ -87,7 +99,7 @@ export default async function HomePage() {
           {categories.map((category) => (
             <Link
               key={category.id}
-              href={`/items?category=${category.id}`}
+              href={`/items?category=${category.id}${params.campus && params.campus !== "all" ? `&campus=${params.campus}` : ""}`}
               className="flex-shrink-0 px-6 py-3 bg-white rounded-full border border-gray-200 hover:border-orange-500 hover:text-orange-500 transition-colors whitespace-nowrap"
             >
               {category.name}

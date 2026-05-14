@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import { Upload, X } from "lucide-react"
+import { CAMPUSES } from "@/lib/campus"
 
 interface Category {
   id: string
@@ -34,6 +35,7 @@ export default function NewItemPage() {
     originalPrice: "",
     categoryId: "",
     condition: "",
+    campus: "",
   })
 
   useEffect(() => {
@@ -113,6 +115,7 @@ export default function NewItemPage() {
           categoryId: formData.categoryId,
           condition: formData.condition,
           images,
+          campus: formData.campus || undefined,
         }),
       })
 
@@ -306,6 +309,24 @@ export default function NewItemPage() {
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-900 mb-2">
+                所在校区 <span className="text-gray-400 text-xs">(可选)</span>
+              </label>
+              <select
+                value={formData.campus}
+                onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
+                className="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500"
+              >
+                <option value="">不指定校区</option>
+                {CAMPUSES.filter((c) => c.id !== "all").map((campus) => (
+                  <option key={campus.id} value={campus.id}>
+                    {campus.name}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div className="grid grid-cols-2 gap-4">

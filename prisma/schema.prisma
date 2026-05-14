@@ -52,6 +52,7 @@ model Item {
   condition   String   // 全新/99新/95新/9成新/8成新/其他
   status      String   @default("active") // active/sold/offline
   viewCount   Int      @default(0)
+  campus      String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
